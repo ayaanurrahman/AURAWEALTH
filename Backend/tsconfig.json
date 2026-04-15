@@ -1,0 +1,49 @@
+
+// TypeScript compiler configuration for the Express backend
+{
+  "compilerOptions": {
+    // Target modern Node.js — ES2020 gives us async/await, optional chaining, etc.
+    "target": "ES2020",
+    // By default, TypeScript tries to find types automatically, but if folder structure is nested (like having a Backend and Frontend folder), it often fails to find them. Explicitly adding "node" to the types array tells the compiler exactly what to load.
+    "types": ["node"],
+
+    // Use CommonJS modules (Node.js standard)
+    "module": "commonjs",
+
+    // Where compiled .js files go
+    "outDir": "./dist",
+
+    // Where TypeScript source lives
+    "rootDir": "./src",
+
+    // Strict mode — catches type errors early, forces good habits
+    // Includes: strictNullChecks, strictFunctionTypes, noImplicitAny, etc.
+    "strict": true,
+
+    // Allows default imports from CommonJS modules (express, mongoose, etc.)
+    "esModuleInterop": true,
+
+    // Works with esModuleInterop for consistent imports
+    "allowSyntheticDefaultImports": true,
+
+    // Enables decorators (useful if you add class-based features later)
+    "experimentalDecorators": true,
+
+    // Emit decorator metadata (needed for some DI patterns)
+    "emitDecoratorMetadata": true,
+
+    // Skip type-checking for .d.ts files in node_modules (speeds up compile)
+    "skipLibCheck": true,
+
+    // Ensures consistent file casing across OS (Mac is case-insensitive, Linux isn't)
+    "forceConsistentCasingInFileNames": true,
+
+    // Allows importing JSON files directly
+    "resolveJsonModule": true,
+
+    // Generates source maps for debugging .ts files directly
+    "sourceMap": true
+  },
+  "include": ["src/**/*", "server.ts"],
+  "exclude": ["node_modules", "dist"]
+}
