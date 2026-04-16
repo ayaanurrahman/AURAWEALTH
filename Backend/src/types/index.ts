@@ -3,7 +3,6 @@
 
 import { Request } from 'express';
 import { Types } from 'mongoose';
-
 // ── User Roles ────────────────────────────────────────────────────────────────
 // Literal union type — only these two values are valid roles
 export type UserRole = 'user' | 'admin';

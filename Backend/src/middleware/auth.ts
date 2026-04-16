@@ -1,7 +1,7 @@
-// src/middleware/auth.ts
+  // src/middleware/auth.ts
 // Protects routes — verifies the JWT and attaches user data to req.user
 
-import { Response, NextFunction } from 'express';
+import { Response, NextFunction, Request } from 'express';
 import { verifyAccessToken } from '../utils/jwt';
 import { AuthenticatedRequest, UserRole } from '../types';
 import { AppError } from './errorHandler';
@@ -12,7 +12,7 @@ import { AppError } from './errorHandler';
 // On success: populates req.user with { userId, role }
 // On failure: throws 401 AppError
 export function authenticate(
-  req: AuthenticatedRequest,
+  req: Request,
   res: Response,
   next: NextFunction
 ): void {
